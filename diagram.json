@@ -1,0 +1,210 @@
+
+{
+  "version": 1,
+  "author": "Automotive ECU Virtual Project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "temp",
+      "top": -80,
+      "left": -190,
+      "attrs": {
+        "value": "35"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "rpm",
+      "top": 80,
+      "left": -190,
+      "attrs": {
+        "value": "35"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "batt",
+      "top": 240,
+      "left": -190,
+      "attrs": {
+        "value": "55"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg",
+      "top": -70,
+      "left": 250,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "lg",
+      "top": -70,
+      "left": 320,
+      "attrs": {
+        "color": "green",
+        "label": "NORMAL"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "ry",
+      "top": 40,
+      "left": 250,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ly",
+      "top": 40,
+      "left": 320,
+      "attrs": {
+        "color": "yellow",
+        "label": "WARNING"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rr",
+      "top": 150,
+      "left": 250,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "lr",
+      "top": 150,
+      "left": 320,
+      "attrs": {
+        "color": "red",
+        "label": "FAULT"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:3V3",
+      "temp:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "temp:GND",
+      "black",
+      []
+    ],
+    [
+      "temp:SIG",
+      "esp:D34",
+      "green",
+      []
+    ],
+    [
+      "esp:3V3",
+      "rpm:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "rpm:GND",
+      "black",
+      []
+    ],
+    [
+      "rpm:SIG",
+      "esp:D35",
+      "green",
+      []
+    ],
+    [
+      "esp:3V3",
+      "batt:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "batt:GND",
+      "black",
+      []
+    ],
+    [
+      "batt:SIG",
+      "esp:D32",
+      "green",
+      []
+    ],
+    [
+      "esp:D25",
+      "rg:1",
+      "green",
+      []
+    ],
+    [
+      "rg:2",
+      "lg:A",
+      "green",
+      []
+    ],
+    [
+      "lg:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D26",
+      "ry:1",
+      "green",
+      []
+    ],
+    [
+      "ry:2",
+      "ly:A",
+      "green",
+      []
+    ],
+    [
+      "ly:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D27",
+      "rr:1",
+      "green",
+      []
+    ],
+    [
+      "rr:2",
+      "lr:A",
+      "green",
+      []
+    ],
+    [
+      "lr:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

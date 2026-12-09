@@ -1,0 +1,22 @@
+cat > .gitignore << 'EOF'
+# ESP-IDF build output
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# Compiled files
+*.o
+*.a
+*.elf
+*.bin
+*.map
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+EOF
